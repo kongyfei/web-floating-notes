@@ -7,12 +7,20 @@ const frame = q(".frame");
 const dialog = q("dialog");
 const language = q(".lang");
 const textNodes = document.querySelectorAll("[data-en]");
-const queryLanguage = new URLSearchParams(location.search).get("lang");
-let en = queryLanguage === "en" || (!queryLanguage && /^en/i.test(navigator.language));
+const metadata = JSON.parse(q("#page-copy").textContent);
+const siteRoot = q('link[hreflang="x-default"]').href;
+function useEnglish() {
+  const path = location.pathname;
+  if (path.endsWith("/en.html")) return true;
+  if (path.endsWith("/zh.html")) return false;
+  const preferred = new URLSearchParams(location.search).get("lang");
+  return preferred === "en" || (!preferred && /^en/i.test(navigator.language));
+}
+let en = useEnglish();
 let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 let position = playing ? 0 : 6.6;
 let resumeAfterDialog = false;
-for (const node of textNodes) node.dataset.zh = node.textContent;
+for (const node of textNodes) node.dataset.zh ??= node.textContent;
 
 function refreshControls() {
   const big = page.classList.contains("enlarged");
@@ -48,14 +56,29 @@ function loadLanguage() {
   const code = en ? "en" : "zh";
   const locale = en ? "en-US" : "zh-CN";
   document.documentElement.lang = en ? "en" : "zh-CN";
-  document.title = en ? "Web Floating Notes · Switch tabs. Keep writing." : "网页悬浮便签 · Web Floating Notes";
+  const copy = metadata[code];
+  const path = location.pathname.split("/").pop();
+  const url = siteRoot + (["zh.html", "en.html"].includes(path) ? path : "");
+  document.title = copy.title;
+  q('meta[name="description"]').content = copy.description;
+  q('link[rel="canonical"]').href = url;
+  q('meta[property="og:url"]').content = url;
+  q('meta[property="og:title"]').content = copy.title;
+  q('meta[property="og:description"]').content = copy.description;
+  q('meta[property="og:locale"]').content = en ? "en_US" : "zh_CN";
+  q('meta[property="og:image"]').content = siteRoot + "assets/poster-" + code + ".webp";
+  q('meta[property="og:image:alt"]').content = copy.imageAlt;
   language.lang = en ? "zh-CN" : "en";
+  language.hreflang = en ? "zh-Hans" : "en";
+  language.href = en ? "zh.html" : "en.html";
+  q('[data-info="privacy"]').href = "privacy.html#" + code;
   for (const node of textNodes) node.textContent = node.dataset[code];
   for (const link of document.querySelectorAll(".cta a")) link.search = "?hl=" + locale;
   q(".close").setAttribute("aria-label", en ? "Close" : "关闭");
   video.setAttribute("aria-label", en ? "Taking notes across tabs in Chrome" : "在 Chrome 中跨网页记录便签");
   if (video.readyState) position = video.currentTime;
   video.muted = true;
+  video.preload = "auto";
   video.poster = "assets/poster-" + code + ".webp";
   q(".message").hidden = true;
   q(".controls").hidden = false;
@@ -77,10 +100,21 @@ q(".toggle").onclick = video.onclick = () => {
   if (playing) play();
   else video.pause();
 };
-language.onclick = () => {
+function ordinaryClick(event) {
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+language.onclick = event => {
+  if (!ordinaryClick(event)) return;
+  if (location.protocol !== "file:") history.pushState(null, "", language.href);
+  event.preventDefault();
   en = !en;
   loadLanguage();
 };
+window.addEventListener("popstate", () => {
+  if (dialog.open) dialog.close();
+  en = useEnglish();
+  loadLanguage();
+});
 function expand() {
   page.classList.toggle("enlarged");
   refreshControls();
@@ -92,7 +126,9 @@ document.addEventListener("keydown", event => {
 });
 
 for (const link of document.querySelectorAll("[data-info]")) {
-  link.onclick = () => {
+  link.onclick = event => {
+    if (link.tagName === "A" && !ordinaryClick(event)) return;
+    event.preventDefault();
     resumeAfterDialog = playing;
     video.pause();
     const template = document.getElementById(link.dataset.info + (en ? "-en" : "-zh"));

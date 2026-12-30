@@ -3,17 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="网页悬浮便签让你在 Chrome 和 Edge 的普通网页上随手记录，切换标签页接着写。免费使用，无需登录，便签保存在本机。">
-  <title>网页悬浮便签 · Web Floating Notes</title>
+  <title>网页悬浮便签｜Chrome 和 Edge 免费跨标签页便签扩展</title>
+  <meta name="description" content="网页悬浮便签让你在 Chrome 和 Edge 浏览网页时随手记笔记，切换标签页接着写。支持拖动排序、调整字号和找回误删便签。无需登录，便签保存在本机。">
+  <link rel="canonical" href="https://kongyfei.github.io/web-floating-notes/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://kongyfei.github.io/web-floating-notes/zh.html">
+  <link rel="alternate" hreflang="en" href="https://kongyfei.github.io/web-floating-notes/en.html">
+  <link rel="alternate" hreflang="x-default" href="https://kongyfei.github.io/web-floating-notes/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Web Floating Notes">
+  <meta property="og:url" content="https://kongyfei.github.io/web-floating-notes/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="网页悬浮便签｜Chrome 和 Edge 免费跨标签页便签扩展">
+  <meta property="og:description" content="网页悬浮便签让你在 Chrome 和 Edge 浏览网页时随手记笔记，切换标签页接着写。支持拖动排序、调整字号和找回误删便签。无需登录，便签保存在本机。">
+  <meta property="og:image" content="https://kongyfei.github.io/web-floating-notes/assets/poster-zh.webp">
+  <meta property="og:image:alt" content="在 Chrome 的杭州旅行页面上使用网页悬浮便签">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/json" id="page-copy">{"zh": {"title": "网页悬浮便签｜Chrome 和 Edge 免费跨标签页便签扩展", "description": "网页悬浮便签让你在 Chrome 和 Edge 浏览网页时随手记笔记，切换标签页接着写。支持拖动排序、调整字号和找回误删便签。无需登录，便签保存在本机。", "imageAlt": "在 Chrome 的杭州旅行页面上使用网页悬浮便签"}, "en": {"title": "Web Floating Notes | Free Sticky Notes for Chrome and Edge", "description": "Take notes on web pages and keep writing when you switch tabs. Move and resize the floating panel, recover deleted notes and save locally without signing in.", "imageAlt": "Web Floating Notes on a Hangzhou travel page in Chrome"}}</script>
   <link rel="icon" href="assets/icon128.png">
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="main.js?v=2" defer></script>
 </head>
 <body>
 <div class="fn">
   <header class="bar">
     <div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32"><rect x="1.7" y="1.7" width="28.6" height="28.6" rx="6" fill="#ffed89" stroke="#8f7724" stroke-width="1.4"/><path d="M9 11h14M9 16h14M9 21h14" stroke="#796821" stroke-width="2.4" stroke-linecap="round"/></svg><span data-en="Web Floating Notes">网页悬浮便签</span></div>
-    <div class="links"><button class="lang"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.8" ry="8"/><path d="M2 10h16"/></svg><span data-en="简体中文">English</span></button></div>
+    <div class="links"><a class="lang" href="en.html" lang="en" hreflang="en"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.8" ry="8"/><path d="M2 10h16"/></svg><span data-en="简体中文">English</span></a></div>
   </header>
   <main class="stage">
     <div class="story">
@@ -29,7 +43,7 @@
       <div class="film">
         <div class="edge" aria-hidden="true"></div>
         <div class="frame">
-          <video poster="assets/poster-zh.webp" muted playsinline preload="auto" loop aria-label="Chrome 浏览器内跨网页记录便签" disablepictureinpicture></video>
+          <video src="assets/demo-zh.mp4" poster="assets/poster-zh.webp" muted playsinline preload="none" loop aria-label="Chrome 浏览器内跨网页记录便签" disablepictureinpicture></video>
           <div class="message" hidden role="status" data-en="Video unavailable. Check that the video files are in the assets folder.">无法播放，请检查 assets 目录中的视频文件。</div>
           <div class="controls">
             <button class="toggle" type="button" aria-label="播放"><svg aria-hidden="true" viewBox="0 0 18 18" height="17" width="17" fill="currentColor"><path d="M4 2 16 9 4 16Z"/></svg></button>
@@ -39,7 +53,7 @@
       </div>
     </div>
   </main>
-  <footer class="bottom"><span>© Web Floating Notes</span><div class="footlinks"><button data-info="faq" data-en="FAQ">常见问题</button><button data-info="privacy" data-en="Privacy policy">隐私政策</button></div></footer>
+  <footer class="bottom"><span>© Web Floating Notes</span><div class="footlinks"><button data-info="faq" data-en="FAQ">常见问题</button><a href="privacy.html#zh" data-info="privacy" data-en="Privacy policy">隐私政策</a></div></footer>
   <dialog aria-labelledby="heading">
     <div class="dialog-header">
       <h2 id="heading"></h2>
