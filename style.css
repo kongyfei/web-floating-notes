@@ -1,0 +1,172 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fffdf7,#212623);
+  --ink: light-dark(#17372e,#f4f5e9);
+  --sub: light-dark(#51675e,#becec4);
+  --line: light-dark(#e6e3d7,#404940);
+  --mark: light-dark(#ffe06a,#8c6e2e);
+  --deep: light-dark(#173c31,#f7dc74);
+  --on: light-dark(#fffef8,#2b2b1e);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;
+}
+.fn {
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  max-width: 1440px;
+  min-height: 100svh;
+  overflow: clip;
+  container-type: inline-size;
+}
+button, video { cursor: pointer }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+a { color: inherit; text-underline-offset: 3px }
+.cta a { text-decoration: none; transition: transform .16s, box-shadow .16s }
+.cta a:hover { transform: translateY(-2px); box-shadow: 0 5px 12px #21341b1a }
+.stage { flex: 1 }
+.fn *{box-sizing:border-box}
+.fn button{background:none;border:none;padding:0;margin:0;font:inherit;color:inherit;min-width:0;line-height:inherit}
+.fn button:hover{filter:brightness(.93);text-decoration:underline;text-underline-offset:4px}
+.fn h1,.fn h2,.fn p{margin:0;padding:0;letter-spacing:normal;color:inherit}
+.fn svg{display:block;flex-shrink:0}
+.bar,.brand,.links,.bottom,.cta,.cta a,.hint{display:flex;align-items:center}
+.bar,.bottom{justify-content:space-between;padding:0 4.8%;height:72px;position:relative;z-index:2}
+.brand{gap:10px;font-size:17px;font-weight:700;letter-spacing:-.35px}
+.links{gap:24px;font-size:13px}
+.links button:last-child{display:flex;gap:6px;align-items:center}
+.stage{position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 4.8%}
+.story{display:grid;grid-template-columns:41% 59%;align-items:center;flex:1;padding:30px 0}
+.intro{position:relative;z-index:1}
+.fn h1{font-size:clamp(40px,5.8cqw,68px);line-height:1.23;font-weight:800;letter-spacing:-.05em}
+.stroke{position:relative;white-space:nowrap;isolation:isolate}
+.stroke:before{content:"";position:absolute;bottom:5%;left:-2%;width:104%;height:27%;background:var(--mark);border-radius:18% 9% 17% 7%;transform:rotate(-1.2deg);z-index:-1;clip-path:polygon(0 17%,95% 0,100% 16%,98% 54%,100% 73%,85% 88%,8% 100%,0 91%,2% 53%)}
+.cta{flex-wrap:wrap;gap:9px}
+.cta a{border:1px solid var(--line);border-radius:11px;background:light-dark(#fff,#333d37);gap:8px;justify-content:center;font-weight:600;font-size:clamp(12px,1.42cqw,15px);padding:0 clamp(10px,1.5cqw,18px);height:46px;white-space:nowrap;box-shadow:0 2px 2px #25352708}
+.cta .chrome{background:var(--deep);color:var(--on);border-color:var(--deep)}
+.hint{gap:5px;margin-top:15px;font-size:12px;color:var(--sub)}
+.fn [hidden]{display:none!important}
+.story:before{content:"";position:absolute;inset:0 -7%;z-index:-2;background:radial-gradient(circle,light-dark(#8c886257,#c3c0864f) .8px,transparent 1px) center/17px 17px;opacity:0.22;mask-image:linear-gradient(transparent 0%,#000 12%,#000 88%,transparent 100%)}
+.story{position:relative;isolation:isolate}
+.intro p{color:var(--sub);line-height:1.7;font-size:clamp(14px,1.7cqw,19px);max-width:96%;margin:18px 0 26px}
+:root[lang=en] .intro h1{font-size:clamp(32px,4.5cqw,56px);line-height:1.13}
+:root[lang=en] .intro p{font-size:clamp(14px,1.53cqw,17px)}
+.fn .bottom{height:58px;border-top:1px solid var(--line);margin:0 4.8%;padding:0;font-size:12px;color:var(--sub)}
+.footlinks{display:flex;gap:21px}
+.bar button,.footlinks button{min-height:44px}
+.film{width:100%;justify-self:end;max-width:max(400px,calc((100svh - 200px) / .732));position:relative;isolation:isolate;min-width:0}
+.frame{display:block;position:relative;background:light-dark(#e7efff,#2e3832);border-radius:12px;overflow:hidden;box-shadow:0 15px 35px #253b2c18,0 1px 5px #253b2c14,0 0 0 1px #21341b1a}
+video{display:block;object-fit:contain;aspect-ratio:1000/732;width:100%;height:auto}
+.edge{position:absolute;inset:-3px 1% -8px 2%;background:repeating-linear-gradient(transparent 0 21px,#81978a20 21px 22px),light-dark(#fffef6,#383d39);box-shadow:0 0 0 1px var(--line);opacity:.65;transform:rotate(2.5deg);border-radius:8px;z-index:-1;pointer-events:none}
+.controls {
+  position: absolute;
+  bottom: clamp(10px, 1.2cqw, 18px);
+  right: clamp(10px, 1.2cqw, 18px);
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgb(19 41 34 / 78%);
+  color: white;
+  box-shadow: 0 1px 5px #14281f2e;
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity .16s, background-color .16s;
+}
+.controls button:hover { background: #17372e }
+.controls button:focus-visible { outline-color: white; box-shadow: 0 0 0 6px #17372e }
+.frame.paused .toggle,
+.frame.touched .controls button,
+.controls:has(:focus-visible) button { opacity: 1; pointer-events: auto }
+@media (hover: hover) {
+  .frame:hover .controls button { opacity: 1; pointer-events: auto }
+}
+@media (pointer: coarse) {
+  .controls button { width: 44px; height: 44px }
+}
+.frame .message{position:absolute;left:0;right:0;bottom:8%;text-align:center;padding:6px;background:var(--paper);color:var(--ink);font-size:13px}
+.fn .cta a{padding-inline:clamp(10px,1.36cqw,18px);font-size:clamp(12px,1.4cqw,15px)}
+@container (max-width:880px){
+.story{grid-template-columns:43% 57%}
+.fn .stage,.fn .bar{padding-inline:3.6%}
+.fn .cta{gap:7px}
+.fn .cta a{font-size:12px;gap:5px;padding-inline:9px;height:43px}
+.fn .cta svg{width:18px}
+}
+@container (max-width:730px){
+.fn .bar{height:60px}
+.fn .brand{font-size:15px;gap:7px}
+.fn .brand svg{width:26px}
+.fn .stage{min-height:0}
+.fn .story{flex:none;display:block;padding:16px 0 28px}
+.fn .intro{text-align:center;padding:0 0 33px}
+.fn .intro h1{font-size:clamp(35px,10.4cqw,48px);line-height:1.18}
+:root[lang=en] .fn .intro h1{font-size:clamp(33px,8.7cqw,43px)}
+.fn .intro p{margin:13px auto 18px;font-size:14px}
+.cta,.hint{justify-content:center}
+.fn .hint{margin-top:11px}
+.fn .film{max-width:520px;margin:0 auto}
+.fn .bottom{height:52px;font-size:11px;margin-inline:3.6%}
+.footlinks{gap:10px}
+.fn .frame{border-radius:8px}
+}
+@container (max-width:370px){
+.fn .cta a{padding-inline:6px}
+.fn .brand{font-size:13px}
+.fn .bottom{font-size:10.5px}
+}
+@container (min-width: 1200px) {
+  .brand { font-size: 19px }
+  .links { font-size: 14px }
+  .fn .bottom, .hint { font-size: 13px }
+  .fn .cta a { height: 50px; font-size: 16px }
+  .fn h1 { font-size: clamp(68px,5.55cqw,80px) }
+  :root[lang=en] .intro h1 { font-size: 4.5cqw }
+}
+@media (max-height: 680px) and (min-width: 731px) {
+  .bar { height: 56px }
+  .fn .bottom { height: 48px }
+  .story { padding-block: 14px 0 }
+  .film { max-width: max(390px,calc((100svh - 154px) / .732)) }
+  .fn h1 { font-size: min(10svh,5.7cqw) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .controls button, .cta a, .cta a:hover { transition:none;transform:none }
+}
+
+/* Keep the same player, time and controls while enlarging. */
+.fn.enlarged .intro, .enlarged .edge, .fn.enlarged .bar, .fn.enlarged .bottom { display:none }
+.fn.enlarged .stage { padding-inline: 1.5% }
+.fn.enlarged .story { display:block; flex:none; padding: 10px 0 }
+.fn.enlarged .film { margin:auto;max-width:min(1200px,max(275px,calc((100dvh - 24px) / .732))) }
+.fn.enlarged .frame { box-shadow:0 0 0 1px var(--line) }
+dialog {
+  padding: 0;
+  width: min(520px,92vw);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 18px 70px #16251c28;
+}
+dialog::backdrop { background: #14281f57 }
+.dialog-header { display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px 26px }
+.dialog-header h2 { font-size:21px }
+.fn .close { font-size:24px; width:40px;height:40px;line-height:1;border-radius:50% }
+.fn .close:hover { background:var(--line);text-decoration:none }
+.dialog-content { padding:0 26px 26px;max-height:65svh;overflow:auto;overscroll-behavior:contain;line-height:1.8 }
+.dialog-content h3 { font-size:15px;margin:18px 0 5px }
+.dialog-content h3:first-child { margin-top:0 }
+.dialog-content p { color:var(--sub);overflow-wrap:anywhere }
+.dialog-content p+p { padding-top:8px }
+.credits { font-size:12px }
